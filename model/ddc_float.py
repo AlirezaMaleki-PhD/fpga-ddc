@@ -72,7 +72,8 @@ def cic_decimate(x, R, N, M=1):
     integrators grow without bound and lose precision, so the reference
     model uses the equivalent FIR form instead (identical response)."""
     h = cic_impulse_response(R, N, M)
-    return signal.upfirdn(h, np.asarray(x, dtype=complex), up=1, down=R)
+    y = signal.lfilter(h, 1.0, np.asarray(x, dtype=complex))
+    return y[R - 1::R]          # same sample timing as the hardware CIC
 
 
 def cic_response(f, fs_in, R, N, M=1):
