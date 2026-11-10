@@ -1,0 +1,148 @@
+
+6. Printing statistics.
+
+=== $paramod$16170462ca9681658f5659e6cb62039c2fe54487\fir_decim ===
+
+   Number of wires:                145
+   Number of wire bits:            924
+   Number of public wires:          25
+   Number of public wire bits:     267
+   Number of ports:                  7
+   Number of port bits:             37
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                343
+     CARRY4                         26
+     DSP48E1                         1
+     FDRE                          115
+     FDSE                           15
+     INV                             7
+     LUT2                           78
+     LUT3                           24
+     LUT4                            1
+     LUT5                           30
+     LUT6                           40
+     RAM64M                          6
+
+=== $paramod$19dcce8e76bf10bb6c4c5677dc5c3713e99a76bb\cic_decim ===
+
+   Number of wires:                 92
+   Number of wire bits:           2342
+   Number of public wires:          35
+   Number of public wire bits:    1115
+   Number of ports:                  6
+   Number of port bits:             36
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1078
+     CARRY4                         98
+     FDRE                          569
+     FDSE                           16
+     INV                             3
+     LUT2                          378
+     LUT5                            7
+     LUT6                            6
+     MUXF7                           1
+
+=== $paramod$6fe7c8e716a4f025a929bcf60f4c686b898bf0d5\nco_mixer ===
+
+   Number of wires:                296
+   Number of wire bits:           5860
+   Number of public wires:          20
+   Number of public wire bits:     267
+   Number of ports:                  8
+   Number of port bits:             80
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                318
+     CARRY4                         12
+     DSP48E1                         2
+     FDRE                           67
+     FDSE                           30
+     LUT2                           65
+     LUT3                           36
+     LUT6                           76
+     RAMB18E1                       30
+
+=== $paramod$d63e6903646afb1c13de3a6fccc761595083f94c\fir_decim ===
+
+   Number of wires:                145
+   Number of wire bits:            924
+   Number of public wires:          25
+   Number of public wire bits:     267
+   Number of ports:                  7
+   Number of port bits:             37
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                343
+     CARRY4                         26
+     DSP48E1                         1
+     FDRE                          115
+     FDSE                           15
+     INV                             7
+     LUT2                           78
+     LUT3                           26
+     LUT5                           29
+     LUT6                           40
+     RAM64M                          6
+
+=== ddc_top ===
+
+   Number of wires:                 35
+   Number of wire bits:            269
+   Number of public wires:          25
+   Number of public wire bits:     187
+   Number of ports:                  9
+   Number of port bits:             81
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 90
+     $paramod$16170462ca9681658f5659e6cb62039c2fe54487\fir_decim      2
+     $paramod$19dcce8e76bf10bb6c4c5677dc5c3713e99a76bb\cic_decim      2
+     $paramod$6fe7c8e716a4f025a929bcf60f4c686b898bf0d5\nco_mixer      1
+     $paramod$d63e6903646afb1c13de3a6fccc761595083f94c\fir_decim      2
+     BUFG                            1
+     IBUF                           47
+     LUT4                            1
+     OBUF                           34
+
+=== design hierarchy ===
+
+   ddc_top                           1
+     $paramod$16170462ca9681658f5659e6cb62039c2fe54487\fir_decim      2
+     $paramod$19dcce8e76bf10bb6c4c5677dc5c3713e99a76bb\cic_decim      2
+     $paramod$6fe7c8e716a4f025a929bcf60f4c686b898bf0d5\nco_mixer      1
+     $paramod$d63e6903646afb1c13de3a6fccc761595083f94c\fir_decim      2
+
+   Number of wires:               1095
+   Number of wire bits:          14509
+   Number of public wires:         215
+   Number of public wire bits:    3752
+   Number of ports:                 57
+   Number of port bits:            381
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               3929
+     BUFG                            1
+     CARRY4                        312
+     DSP48E1                         6
+     FDRE                         1665
+     FDSE                          122
+     IBUF                           47
+     INV                            34
+     LUT2                         1133
+     LUT3                          136
+     LUT4                            3
+     LUT5                          132
+     LUT6                          248
+     MUXF7                           2
+     OBUF                           34
+     RAM64M                         24
+     RAMB18E1                       30
+

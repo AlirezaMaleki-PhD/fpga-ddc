@@ -1,0 +1,7 @@
+# Yosys synthesis of the DDC for a Xilinx 7-series FPGA (e.g. Artix-7).
+# Run through syn/run_yosys.sh, which starts Yosys inside rtl/mem so that
+# the $readmemh table and coefficient files are found.
+
+read_verilog -defer ../nco_mixer.v ../cic_decim.v ../fir_decim.v ../ddc_top.v
+synth_xilinx -top ddc_top -family xc7
+tee -o ../../syn/yosys_utilization.txt stat

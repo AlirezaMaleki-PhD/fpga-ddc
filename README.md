@@ -45,6 +45,30 @@ flowchart LR
 | SQNR vs. floating point | ≥ 70 dB | **73.5 dB** |
 | RTL vs. fixed-point model | bit-exact | **bit-exact** on all tests |
 
+
+
+### Resource utilization (Yosys, Xilinx 7-series)
+
+Synthesized with `synth_xilinx -family xc7` ([`syn/run_yosys.sh`](syn/run_yosys.sh)).
+Percentages are for the smallest common Artix-7 part, the **XC7A35T**.
+
+| Resource | Used | XC7A35T | Where it goes |
+|---|---|---|---|
+| LUTs (logic) | 1,652 | 20,800 (8%) | adders (CIC, accumulators), control, rounding/saturation |
+| LUTs as RAM (RAM64M) | 24 | — | FIR circular delay lines (4 × 64 × 16 bit) |
+| Flip-flops | 1,787 | 41,600 (4%) | mostly the 36-bit CIC registers (2 × 16 × 36 ≈ 1,150) |
+| DSP48E1 | **6** | 90 (7%) | 2 for the mixer + **1 per FIR channel**, thanks to time-multiplexing |
+| Block RAM (RAMB18) | 30 | 100 (30%) | two 16k × 16-bit sin/cos tables |
+
+Without time-multiplexing, the four 31-tap FIRs would need ~124 multipliers: more than
+the whole XC7A35T has. The largest remaining cost is the NCO tables, which a quarter-wave
+table would cut by about 4×.
+
+*Yosys reports resources only. Timing closure at 100 MHz in Vivado is the next step.*
+
+
+
+
 ### Frequency response (floating-point design)
 
 ![Overall response](docs/float_response.png)

@@ -225,3 +225,4 @@ results.xml
 *.fst
 *.lxt
 sim_build*/
+syn/yosys.log

@@ -31,8 +31,10 @@ module cic_decim #(
     localparam CNT_W = (R > 1) ? $clog2(R) : 1;
 
     // ---------------- integrators (input rate) ----------------
-    wire signed [W-1:0] ix [0:N];               // ix[k] = input of stage k
-    assign ix[0] = {{(W-IN_W){in_data[IN_W-1]}}, in_data};   // sign-extend
+    // ix holds the N+1 stage inputs side by side: stage k uses ix[k*W +: W].
+    // (A flat vector instead of a wire array keeps every tool happy.)
+    wire [(N+1)*W-1:0] ix;
+    assign ix[W-1:0] = {{(W-IN_W){in_data[IN_W-1]}}, in_data};   // sign-extend
 
     genvar g;
     generate
@@ -42,9 +44,9 @@ module cic_decim #(
                 if (rst)
                     acc <= {W{1'b0}};
                 else if (in_valid)
-                    acc <= acc + ix[g];          // wraps around on overflow
+                    acc <= acc + $signed(ix[g*W +: W]);   // wraps on overflow
             end
-            assign ix[g+1] = acc;
+            assign ix[(g+1)*W +: W] = acc;
         end
     endgenerate
 
@@ -67,7 +69,7 @@ module cic_decim #(
                     if (skip_first)
                         skip_first <= 1'b0;
                     else begin
-                        cap       <= ix[N];      // last integrator output
+                        cap       <= ix[N*W +: W];   // last integrator output
                         cap_valid <= 1'b1;
                     end
                 end
@@ -76,10 +78,10 @@ module cic_decim #(
     end
 
     // ---------------- combs (output rate) ----------------
-    wire signed [W-1:0] cx [0:N];               // cx[k] = input of comb k
-    wire                cv [0:N];
-    assign cx[0] = cap;
-    assign cv[0] = cap_valid;
+    wire [(N+1)*W-1:0] cx;                      // comb k input: cx[k*W +: W]
+    wire [N:0]         cv;
+    assign cx[W-1:0] = cap;
+    assign cv[0]     = cap_valid;
 
     generate
         for (g = 0; g < N; g = g + 1) begin : g_comb
@@ -93,19 +95,19 @@ module cic_decim #(
                 end else begin
                     v <= cv[g];
                     if (cv[g]) begin
-                        dly <= cx[g];
-                        y   <= cx[g] - dly;      // y[m] = x[m] - x[m-1]
+                        dly <= cx[g*W +: W];
+                        y   <= $signed(cx[g*W +: W]) - dly;   // y[m] = x[m] - x[m-1]
                     end
                 end
             end
-            assign cx[g+1] = y;
-            assign cv[g+1] = v;
+            assign cx[(g+1)*W +: W] = y;
+            assign cv[g+1]          = v;
         end
     endgenerate
 
     // ---------------- divide by R^N = 2^G, round, saturate ----------------
     localparam SH_W = W + 1 - G;
-    wire signed [W:0]      rnd = cx[N] + (1 <<< (G - 1));
+    wire signed [W:0]      rnd = $signed(cx[N*W +: W]) + (1 <<< (G - 1));
     wire signed [SH_W-1:0] sh  = rnd >>> G;
 
     function signed [OUT_W-1:0] sat;
