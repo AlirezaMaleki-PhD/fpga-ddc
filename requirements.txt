@@ -1,0 +1,5 @@
+numpy
+scipy
+matplotlib
+cocotb>=2.0
+pytest

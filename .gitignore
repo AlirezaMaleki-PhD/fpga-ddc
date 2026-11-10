@@ -218,3 +218,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Simulation outputs
+sim-build/
+results.xml
+*.vcd
+*.fst
+*.lxt
