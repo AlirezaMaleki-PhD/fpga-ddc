@@ -224,3 +224,4 @@ results.xml
 *.vcd
 *.fst
 *.lxt
+sim_build*/
